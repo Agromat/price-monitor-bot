@@ -1,0 +1,17 @@
+# Налаштування для Render: безкоштовний веб-сервіс з ботом моніторингу цін.
+# Значення з sync: false Render попросить ввести вручну під час створення.
+services:
+  - type: web
+    name: price-monitor-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: ALLOWED_CHAT_IDS
+        sync: false
